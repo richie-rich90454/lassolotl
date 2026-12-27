@@ -1,0 +1,17 @@
+{
+  "name": "lassolotl",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Lasso stars and hatch axolotls that swim the lines you draw.",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node serve.mjs",
+    "build": "node build.mjs",
+    "verify": "node build.mjs --check",
+    "test": "node --test tests/engine.test.mjs",
+    "test:browser": "node tests/browser.cjs"
+  }
+}
+
