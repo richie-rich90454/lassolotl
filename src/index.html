@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#01285e">
+    <meta name="description" content="Draw a loop around stars and watch a tiny axolotl swim the very line you drew.">
+    <title>Lassolotl</title>
+    <link rel="icon" type="image/webp" href="art/star.webp">
+    <style>html,body{margin:0;overflow:hidden;overscroll-behavior:none;background:#01285e}</style>
+    <link rel="stylesheet" href="styles/game.css">
+  </head>
+  <body>
+    <div id="lassolotl" class="laPage" aria-label="Lassolotl game" role="region">
+      <canvas id="lagame" aria-label="Circle the stars and let go. Circle an axolotl again to burst. Avoid puffers. Use arrow keys to aim and hold space to draw."></canvas>
+      <div id="laHome" class="laScreen" hidden>
+        <div class="laBest"><i data-icon="trophy"></i><span>Best <b id="laRecord">0</b></span></div>
+        <div id="laMenu">
+          <button id="laPlay" class="laPlay" data-do="play"><i data-icon="play"></i>Play</button>
+          <div class="laMini">
+            <button class="laBlue" data-do="daily"><i data-icon="calendar"></i>Daily dive</button>
+            <button class="laBlue" data-do="free"><i data-icon="free"></i>Free swim</button>
+          </div>
+        </div>
+        <button class="laBlue" id="laBuddies" data-do="friends"><i data-icon="palette"></i>Buddies</button>
+      </div>
+      <div id="laHud" class="laScreen" hidden>
+        <div class="laBest laScore"><span id="laScore">0</span><b id="laCombo"></b><div id="laGauge"><div></div></div></div>
+        <div id="laClock"></div>
+        <div id="laHint" role="status"></div>
+      </div>
+      <div id="laTools" hidden>
+        <button class="laBlue laRound" id="laHelp" data-do="help" aria-label="How to play"><i data-icon="help"></i></button>
+        <button class="laBlue laRound" id="laAudio" data-do="sound" aria-label="Mute"></button>
+        <button class="laBlue laRound" id="laFull" data-do="expand" aria-label="Full screen"><i data-icon="expand"></i></button>
+        <button class="laBlue laRound" id="laPause" data-do="pause" aria-label="Pause" hidden><i data-icon="pause"></i></button>
+      </div>
+      <div id="laModal" hidden><section id="laDialog" role="dialog" aria-modal="true" aria-labelledby="laTitle"></section></div>
+      <div id="laLoading">Diving in…</div>
+    </div>
+    <script src="js/engine.js"></script>
+    <script src="js/assets.js"></script>
+    <script src="js/sound.js"></script>
+    <script src="js/viewport.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/effects.js"></script>
+    <script src="js/gameplay.js"></script>
+    <script src="js/menus.js"></script>
+    <script src="js/input.js"></script>
+    <script src="js/main.js"></script>
+    <noscript>Open this file in a browser with JavaScript turned on to play Lassolotl.</noscript>
+  </body></html>
