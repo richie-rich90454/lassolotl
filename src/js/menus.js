@@ -65,7 +65,13 @@ function how(){
   row(pic(stats.skin),'<p><strong>Watch your axolotl.</strong> It follows your line for double points. Circle it again to burst nearby stars for triple!</p>')+
   row(pic('puff'),'<p><strong>Leave puffers outside.</strong> They spoil the catch. Collect 26 stars for five seconds of double points with no puffers.</p>')+
   '<p class="laKey">Play for 60 seconds, try 12 loops in Daily dive, or relax in Free swim. Use a finger or mouse, or hold Space and steer with the arrow keys.</p>'+
-  btn('back','Got it','laPlay'));
+  row(btn('license','About and license'),btn('back','Got it','laPlay')));
+}
+function about(){
+  const license=__lassolotlLicense.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  dialog('license','About Lassolotl',
+    '<p>Copyright © 2026 richie-rich90454. Licensed under the GNU Affero General Public License v3.0 only. The game is provided without warranty.</p>'+
+    '<details class="laLicense"><summary>Read the full license</summary><pre>'+license+'</pre></details>'+btn('back','Done','laPlay'));
 }
 function buddies(){
   let cards=friends.map(([n,need],i)=>{
