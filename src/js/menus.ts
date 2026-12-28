@@ -1,4 +1,6 @@
-function scene(which) {
+/** Scene transitions, score banking, and modal content. */
+
+function scene(which: Exclude<GameState, "loading">): void {
     state = which;
     sceneTime = 0;
     popup = "";
@@ -9,13 +11,15 @@ function scene(which) {
     $("Help").hidden = which !== "home";
     $("Pause").hidden = which === "home";
     $("Tools").classList.toggle("laPlaying", which === "dive");
-    $("Full").hidden = which !== "home" || !document.fullscreenEnabled || !root.requestFullscreen;
+    $("Full").hidden =
+        which !== "home" || !document.fullscreenEnabled || !gameRoot.requestFullscreen;
     muteUI();
     updateRecord();
     canvas.style.cursor = which === "home" ? "default" : "crosshair";
-    if (document.activeElement?.closest?.("#lassolotl")) document.activeElement.blur();
+    const activeElement = document.activeElement as HTMLElement | null;
+    if (activeElement?.closest("#lassolotl")) activeElement.blur();
 }
-function bank() {
+function bank(): void {
     if (!game) return;
     stats.stars += game.stars - banked;
     banked = game.stars;
@@ -29,9 +33,9 @@ function bank() {
     }
     save();
 }
-function clearEffects() {
+function clearEffects(): void {
     ghostReset();
-    fly = [];
+    flyingStars = [];
     texts = [];
     sparks = [];
     waves = [];
@@ -39,58 +43,58 @@ function clearEffects() {
     shake = 0;
     keyboard = null;
 }
-function ghostReset() {
+function ghostReset(): void {
     ghosts = [];
     tip = "";
     tipTime = 0;
     cancelDraw();
 }
-function start(mode) {
+function start(mode: GameMode): void {
     if (game) bank();
     clearEffects();
     scene("dive");
-    runDay = dateKey();
+    runDay = getLocalDayKey();
     banked = 0;
     starsAtStart = stats.stars;
     highAtStart = mode === "daily" ? (runDay === stats.day ? stats.daily : 0) : stats.high;
     game = new Dive(
         mode,
         mode === "daily" ? runDay : (Math.random() * 2 ** 32) >>> 0,
-        W,
-        H,
-        event,
+        viewWidth,
+        viewHeight,
+        handleGameEvent,
         mode !== "daily" && !stats.learned,
     );
     frameAcc = 0;
     hud();
     splish(4);
 }
-function home() {
+function home(): void {
     if (game) bank();
     game = null;
     clearEffects();
     scene("home");
 }
-function btn(action, label, kind = "laBlue", sign = "") {
+function btn(action: string, label: string, kind = "laBlue", sign = ""): string {
     return (
         '<button data-do="' +
         action +
         '" class="' +
         kind +
         '">' +
-        (sign ? icon(sign) : "") +
+        (sign ? icon(sign as keyof typeof symbols) : "") +
         label +
         "</button>"
     );
 }
-function row(...items) {
+function row(...items: string[]): string {
     return '<div class="laRow">' + items.join("") + "</div>";
 }
-function pic(k) {
-    return '<span data-pic="' + k + '"></span>';
+function pic(key: AssetName | number): string {
+    return '<span data-pic="' + key + '"></span>';
 }
-let previous = "";
-function dialog(name, title, inner) {
+let previous: PopupState = "";
+function dialog(name: Exclude<PopupState, "">, title: string, inner: string): void {
     previous = popup;
     popup = name;
     cancelDraw();
@@ -98,36 +102,36 @@ function dialog(name, title, inner) {
     $("Modal").hidden = false;
     $("Dialog").innerHTML = '<h2 id="laTitle">' + title + "</h2>" + inner;
     $("Dialog")
-        .querySelectorAll("[data-pic]")
-        .forEach((e) => {
-            let k = e.dataset.pic;
-            e.replaceWith(stamp(isNaN(+k) ? k : +k, 145));
+        .querySelectorAll<HTMLElement>("[data-pic]")
+        .forEach((element) => {
+            const key = element.dataset.pic!;
+            element.replaceWith(createStamp(isNaN(+key) ? (key as AssetName) : +key, 145));
         });
     for (let item of [$("Tools"), $("Home"), $("Hud")]) item.inert = true;
     $("Dialog").scrollTop = 0;
-    $("Dialog").querySelector("button:not(:disabled)")?.focus({ preventScroll: true });
+    $("Dialog").querySelector<HTMLElement>("button:not(:disabled)")?.focus({ preventScroll: true });
 }
-function closeModal() {
+function closeModal(): void {
     for (let item of [$("Tools"), $("Home"), $("Hud")]) item.inert = false;
     $("Modal").hidden = true;
     $("Dialog").innerHTML = "";
     popup = "";
     last = 0;
 }
-function pause() {
-    if (state !== "dive" || popup || game.over) return;
+function pause(): void {
+    if (state !== "dive" || popup || game!.over) return;
     bank();
     dialog(
         "pause",
         "Paused",
         "<p>" +
-            (game.free
+            (game!.free
                 ? "Free swim"
-                : game.daily
-                  ? "Daily dive · " + game.turns + " loops left"
+                : game!.daily
+                  ? "Daily dive · " + game!.turns + " loops left"
                   : "60-second dive") +
             " · " +
-            fmt(game.score) +
+            formatNumber(game!.score) +
             " points</p>" +
             btn("resume", "Resume", "laPlay", "play") +
             row(btn("retry", "Restart"), btn("home", "Home")) +
@@ -142,7 +146,7 @@ function pause() {
             ),
     );
 }
-function how() {
+function how(): void {
     dialog(
         "help",
         "How to play",
@@ -162,10 +166,10 @@ function how() {
             row(btn("license", "About and license"), btn("back", "Got it", "laPlay")),
     );
 }
-function about() {
+function about(): void {
     const license = __lassolotlLicense.replace(
         /[&<>]/g,
-        (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c],
+        (character: string) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[character]!,
     );
     dialog(
         "license",
@@ -177,7 +181,7 @@ function about() {
             btn("back", "Done", "laPlay"),
     );
 }
-function buddies() {
+function buddies(): void {
     let cards = friends
         .map(([n, need], i) => {
             const locked = stats.stars < need;
@@ -202,18 +206,18 @@ function buddies() {
         "friends",
         "Buddies",
         "<p>" +
-            fmt(stats.stars) +
+            formatNumber(stats.stars) +
             ' stars collected</p><div class="laFriends">' +
             cards +
             '</div><p class="laKey">Stars from every mode unlock new colors. Pick a buddy to take on your next dive.</p>' +
             btn("back", "Done", "laPlay"),
     );
 }
-function finish() {
+function finish(): void {
     cancelDraw();
     bank();
     splish(10);
-    const g = game,
+    const g = game!,
         record = g.score > highAtStart,
         news = friends.filter((p) => p[1] > starsAtStart && p[1] <= stats.stars);
     const next = friends.find((p) => p[1] > stats.stars);
@@ -228,29 +232,29 @@ function finish() {
         "result",
         title,
         '<div class="laResult">' +
-            fmt(g.score) +
+            formatNumber(g.score) +
             "</div><p>" +
-            fmt(g.stars) +
+            formatNumber(g.stars) +
             " stars · " +
-            g.auto +
+            g.swimCatches +
             " swim catches · " +
             g.bursts +
             " bursts</p>" +
             "<h3>" +
-            (!record ? "Best " + fmt(Math.max(highAtStart, g.score)) + " · " : "") +
+            (!record ? "Best " + formatNumber(Math.max(highAtStart, g.score)) + " · " : "") +
             "Biggest loop · " +
             g.biggest +
             " stars</h3>" +
             (news.length
                 ? row(
-                      pic(friends.indexOf(news.at(-1))),
+                      pic(friends.indexOf(news.at(-1)!)),
                       "<p><strong>" +
                           news.map((p) => p[0]).join(" &amp; ") +
                           " unlocked!</strong> Choose a new buddy at home.</p>",
                   )
                 : next
                   ? "<p>" +
-                    fmt(next[1] - stats.stars) +
+                    formatNumber(next[1] - stats.stars) +
                     " more stars to unlock " +
                     next[0] +
                     ".</p>"
