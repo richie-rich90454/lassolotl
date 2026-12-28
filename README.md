@@ -1,69 +1,76 @@
 # Lassolotl
 
-Draw around stars and release. Your axolotl swims the path you drew. Circle it again to catch nearby stars in a burst.
+<p align="center">
+  <img src="src/art/type.webp" alt="Lassolotl logo" width="800">
+</p>
 
-## Play offline
+<p align="center"><strong>Draw a loop. Lasso stars. Watch a tiny axolotl swim your line.</strong></p>
 
-Open **dist/Lassolotl.html** in a modern browser. The file contains the game, artwork, icons, and sound effects. You can copy that one file to another device. No installation or account is required.
+<p align="center">
+  <a href="https://richie-rich90454.github.io/lassolotl/">Play in your browser</a>
+  ·
+  <a href="https://github.com/richie-rich90454/lassolotl/releases">Download the standalone game</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/richie-rich90454/lassolotl/actions/workflows/deploy.yml">
+    <img src="https://github.com/richie-rich90454/lassolotl/actions/workflows/deploy.yml/badge.svg" alt="GitHub Pages deployment status">
+  </a>
+  <a href="https://github.com/richie-rich90454/lassolotl/stargazers">
+    <img src="https://img.shields.io/github/stars/richie-rich90454/lassolotl?style=flat" alt="GitHub stars">
+  </a>
+</p>
+
+Lassolotl is a small browser arcade game about drawing loops, catching stars, and helping an axolotl swim the paths you make. Play a timed round, take on the daily dive, or swim without a timer.
+
+## Play
+
+Open [Lassolotl on GitHub Pages](https://richie-rich90454.github.io/lassolotl/) to play in a browser. The first push to `main` runs the Pages workflow and publishes the game.
+
+For offline play, download [`dist/Lassolotl.html`](dist/Lassolotl.html) or get it from [GitHub Releases](https://github.com/richie-rich90454/lassolotl/releases). The standalone file includes the game and its artwork. It needs no install, server, or external CDN.
 
 | Action | Control |
 | --- | --- |
-| Draw and release a loop | Drag with a mouse or finger, then lift |
-| Draw with a keyboard | Hold Space and steer with the arrow keys or WASD |
-| Place a circular loop at the keyboard cursor | Tap Space |
+| Draw a loop | Drag with a mouse or finger, then release |
+| Aim with a keyboard | Hold Space and steer with arrow keys or WASD |
+| Cast a circular loop | Tap Space |
 | Pause or resume | P or Escape |
-| Mute or unmute effects | M |
+| Mute or unmute sound effects | M |
 
-Play lasts 60 seconds. Daily dive uses the local calendar date to seed a layout for 12 casts. Free swim has no countdown. Stars unlock six buddy colors including the starter. Scores, stars, and preferences use browser storage under `lassolotl-1` where available. Progress stays with the browser and may be separate for different file paths and the local preview.
+## What’s in the game
 
-## Develop and build
+- Three modes: timed play, daily dive, and free swim
+- Six axolotl colors to unlock
+- A daily layout shared by the local calendar date
+- Sound effects generated in the browser
+- Local saves for scores, stars, and preferences
+- One self-contained HTML build for offline play
 
-Use Node.js 20.19 or newer in the 20.x line, or 22.12 or newer. Install the locked dependencies with `npm ci`.
+## Build from source
+
+Use Node.js 20.19 or newer in the 20.x line, or 22.12 or newer. Install the locked development dependencies with `npm ci`.
 
 | Command | Purpose |
 | --- | --- |
-| `npm run dev` | Start the Vite development server at [localhost](http://localhost:5173/). |
-| `npm run build` | Generate the self-contained `dist/Lassolotl.html` file. |
-| `npm run preview` | Preview the production build locally. |
-| `npm test` | Run the game simulation tests. |
-| `npm run test:browser` | Run the optional browser checks after installing Playwright and Chromium. |
-| `npm run format` | Format supported project files with Oxfmt. |
-| `npm run format:check` | Check formatting without changing files. |
+| `npm run dev` | Start the Vite development server at `http://localhost:5173/` |
+| `npm test` | Run the game simulation checks |
+| `npm run build` | Build the standalone file at `dist/Lassolotl.html` |
+| `npm run preview` | Preview the production build locally |
 
-Vite serves `src/index.html` and bundles the app through `src/entry.js`. The game scripts keep their shared classic-script scope; `entry.js` loads them in order and supplies artwork as inline data URLs. `vite-plugin-singlefile` inlines the JavaScript, CSS, and assets into one HTML file in `dist/`.
+Vite serves `src/index.html`. `src/entry.js` loads the game scripts in order, and the single-file plugin embeds their code, CSS, and artwork in the production HTML. Vite and Oxfmt are development dependencies; the game has no runtime package dependencies.
 
-GitHub Pages deploys from the `main` branch with `.github/workflows/deploy.yml`. The workflow supplies the repository path to the production build, then publishes the same standalone file as `index.html` so the Pages root opens the game. The Vite config has no project-specific base path.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution workflow. Use [GitHub Issues](https://github.com/richie-rich90454/lassolotl/issues) for bugs and ideas, and [Discussions](https://github.com/richie-rich90454/lassolotl/discussions) for questions and gameplay feedback.
 
-## Source guide
+Please follow the [Code of Conduct](CODE_OF_CONDUCT.md). See [SUPPORT.md](SUPPORT.md) for help and [SECURITY.md](SECURITY.md) for private vulnerability reports. If you enjoy the game, a [star](https://github.com/richie-rich90454/lassolotl/stargazers) helps other players find it.
 
-| File | What to edit |
-| --- | --- |
-| `src/index.html` | Menu and playfield markup, accessibility labels |
-| `src/styles/game.css` | Button shapes, typography, layout, and responsive rules |
-| `src/js/engine.js` | Seeded spawning, loop geometry, movement, scoring, timers, and collisions |
-| `src/js/assets.js` | Buddy names and colors, unlock thresholds, local saves, and vector icons |
-| `src/js/sound.js` | Web Audio sound effects generated on demand |
-| `src/js/viewport.js` | Canvas sizing, scenery cache, and home screen composition |
-| `src/js/renderer.js` | Underwater scene, animated characters, particles, and trails |
-| `src/js/effects.js` | Catch feedback, starbursts, pop-ups, and sound triggers |
-| `src/js/gameplay.js` | Loop preview, tutorial, in-game rendering, scoreboard, and rush meter |
-| `src/js/menus.js` | Mode selection, help, results, progress, and buddy selection |
-| `src/js/input.js` | Pointer and keyboard controls, pause, fullscreen, and score copying |
-| `src/js/main.js` | Startup and animation loop with fixed simulation steps |
-| `src/entry.js` | Script load order and inline image imports |
+## Privacy
 
-The `Dive` class is independent of the browser. Its `cast` method resolves the loop. Its `tick` method advances the simulation at 60 steps per second. Events drive the effects and menus. To adjust the opening timer, change `this.time` and the corresponding instructions in the menus. To tune the burst radius, edit `Dive.pop`.
+The game runs in your browser. It stores progress in local browser storage and does not send scores or preferences to a server. The standalone file makes no external requests.
 
-## Artwork and sound
+## Artwork
 
-The five full-resolution source images in `originals/` are flattened PNGs. Their matching runtime copies in `src/art/` are WebP files. The names are `lagoon` for the reef, `pip` for the axolotl, `star` for a collectible, `puff` for a puffer, and `type` for the title. The build inlines the WebP files. Replace a matching WebP after editing a PNG and preserve transparency on everything except the reef.
+The five runtime images are in `src/art/`. The flattened PNG source images are in `originals/`. Sound effects use browser oscillators; this game has no separate music track.
 
-The six buddy variants are generated in code from Pip. Sound effects use browser oscillators. This release has no separate music track.
+## License
 
-## Optional browser checks
-
-The browser checks use Playwright with Chromium. Install them once with `npm install --no-save --package-lock=false playwright`, then run `npx playwright install chromium` and `npm run test:browser`.
-
-The checks launch a temporary Vite server and a fresh headless browser context, then close them. They cover mouse and emulated touch gestures, keyboard input, scores after reload, pause and resume, restart, and all three modes.
-
-The simulation suite includes 75 rounds with 2,750 loop attempts across five aspect ratios. If you change game balance or timing, review the corresponding test expectations.
+Copyright © 2026 richie-rich90454. Lassolotl is licensed under the GNU Affero General Public License v3.0 only. See [LICENSE](LICENSE).
