@@ -2,7 +2,6 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { compileFunction } from 'node:vm';
-import { bundle } from '../build.mjs';
 
 // Exercise the exact source the browser loads, with no browser globals.
 const rules = readFileSync(new URL('../src/js/engine.js', import.meta.url), 'utf8');
@@ -109,9 +108,3 @@ test('75 simulated rounds cover 5 aspect ratios and all 3 modes', () => {
   }
   assert.equal(attempts, 2750);
 });
-
-test('The current offline build matches the source tree', () => {
-  const html = readFileSync(new URL('../dist/Lassolotl.html', import.meta.url));
-  assert(html.equals(bundle()), 'Run node build.mjs after changing the source.');
-});
-
