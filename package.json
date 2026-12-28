@@ -2,7 +2,9 @@
   "name": "lassolotl",
   "private": true,
   "version": "1.0.0",
-  "description": "Lasso stars and hatch axolotls that swim the lines you draw.",
+  "description": "Offline browser arcade game: draw loops to lasso stars, dodge puffers, and guide an axolotl from one self-contained HTML file.",
+  "author": "richie-rich90454",
+  "license": "AGPL-3.0-only",
   "type": "module",
   "engines": {
     "node": "^20.19.0 || >=22.12.0"
