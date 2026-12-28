@@ -6,7 +6,6 @@
     <meta name="theme-color" content="#01285e">
     <meta name="description" content="Draw a loop around stars and watch a tiny axolotl swim the very line you drew.">
     <title>Lassolotl</title>
-    <link rel="icon" type="image/webp" href="art/star.webp">
     <style>html,body{margin:0;overflow:hidden;overscroll-behavior:none;background:#01285e}</style>
     <link rel="stylesheet" href="styles/game.css">
   </head>
@@ -38,15 +37,6 @@
       <div id="laModal" hidden><section id="laDialog" role="dialog" aria-modal="true" aria-labelledby="laTitle"></section></div>
       <div id="laLoading">Diving in…</div>
     </div>
-    <script src="js/engine.js"></script>
-    <script src="js/assets.js"></script>
-    <script src="js/sound.js"></script>
-    <script src="js/viewport.js"></script>
-    <script src="js/renderer.js"></script>
-    <script src="js/effects.js"></script>
-    <script src="js/gameplay.js"></script>
-    <script src="js/menus.js"></script>
-    <script src="js/input.js"></script>
-    <script src="js/main.js"></script>
+    <script type="module" src="./entry.js"></script>
     <noscript>Open this file in a browser with JavaScript turned on to play Lassolotl.</noscript>
   </body></html>
