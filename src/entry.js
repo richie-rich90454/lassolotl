@@ -14,10 +14,12 @@ import pip from "./art/pip.webp?inline";
 import puff from "./art/puff.webp?inline";
 import star from "./art/star.webp?inline";
 import type from "./art/type.webp?inline";
+import licenseText from "../LICENSE?raw";
 
 const inlineAssets = { lagoon, pip, puff, star, type };
 const gameRuntime = [
     `const __lassolotlAssets = ${JSON.stringify(inlineAssets)};`,
+    `const __lassolotlLicense = ${JSON.stringify(licenseText)};`,
     engine,
     assets,
     sound,
