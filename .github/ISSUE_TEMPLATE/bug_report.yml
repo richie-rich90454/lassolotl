@@ -1,0 +1,51 @@
+name: Bug report
+description: Report a reproducible problem with the game
+title: "[Bug]: "
+body:
+    - type: markdown
+      attributes:
+          value: Tell us what happened and how to reproduce it.
+    - type: textarea
+      id: steps
+      attributes:
+          label: Steps to reproduce
+          description: Include the actions that lead to the problem.
+          placeholder: 1. Open the game…
+      validations:
+          required: true
+    - type: textarea
+      id: expected
+      attributes:
+          label: Expected behavior
+      validations:
+          required: true
+    - type: textarea
+      id: actual
+      attributes:
+          label: What happened instead?
+      validations:
+          required: true
+    - type: input
+      id: version
+      attributes:
+          label: Browser and version
+          placeholder: Browser name and version
+      validations:
+          required: true
+    - type: input
+      id: device
+      attributes:
+          label: Device and operating system
+          placeholder: Device type and operating system version
+      validations:
+          required: false
+    - type: dropdown
+      id: build
+      attributes:
+          label: Where did you play?
+          options:
+              - GitHub Pages
+              - Downloaded standalone HTML
+              - Local development server
+      validations:
+          required: true
