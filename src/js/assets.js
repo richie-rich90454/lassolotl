@@ -1,6 +1,7 @@
 const root=document.getElementById("lassolotl"),$=s=>root.querySelector('#la'+s),canvas=$('game'),ctx=canvas.getContext('2d');
 const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-const src={"lagoon":"art/lagoon.webp","pip":"art/pip.webp","puff":"art/puff.webp","type":"art/type.webp","star":"art/star.webp"},art={},petImages=[];
+const src=__lassolotlAssets,art={},petImages=[];
+const favicon=document.createElement('link');favicon.rel='icon';favicon.type='image/webp';favicon.href=src.star;document.head.append(favicon);
 const friends=[['Pip',0,0],['Mango',45,52],['Mint',130,171],['Splash',280,232],['Lilac',520,293],['Sunny',900,78]];
 const fmt=n=>Math.round(n).toLocaleString('en-US');
 function dateKey(){
