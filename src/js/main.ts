@@ -1,17 +1,18 @@
-function frame(ms) {
-    dt = last ? clamp((ms - last) * 0.001, 0, 0.12) : 0;
+/** Main animation loop; simulation steps stay fixed while drawing follows display frames. */
+
+function frame(ms: number): void {
+    frameDelta = last ? clamp((ms - last) * 0.001, 0, 0.12) : 0;
     last = ms;
-    now = ms * 0.001;
     if (!popup) {
-        clock += dt;
-        tipTime -= dt;
-        sceneTime += dt;
-        homeBump = Math.max(0, homeBump - 3.2 * dt);
+        elapsedSeconds += frameDelta;
+        tipTime -= frameDelta;
+        sceneTime += frameDelta;
+        homeBump = Math.max(0, homeBump - 3.2 * frameDelta);
         if (state === "dive") {
-            keyboardTick(dt);
-            frameAcc += dt;
+            keyboardTick(frameDelta);
+            frameAcc += frameDelta;
             while (frameAcc >= 1 / 60) {
-                game.tick(1 / 60, trail.length > 0);
+                game!.tick(1 / 60, trail.length > 0);
                 frameAcc -= 1 / 60;
             }
         }
@@ -22,7 +23,7 @@ function frame(ms) {
         paintSea();
         if (state === "home") {
             paintHome();
-            paintFx(popup ? 0 : dt);
+            paintFx(popup ? 0 : frameDelta);
         } else if (state === "dive") {
             renderGame();
             hud();
