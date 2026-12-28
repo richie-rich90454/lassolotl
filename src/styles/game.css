@@ -88,6 +88,9 @@
 #laDialog .laRow canvas{width:3.8em;height:3.35em;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 4px 2px #001d5355)}
 #laDialog .laRow strong{color:#fff19c}
 #laDialog .laKey{font-weight:650;color:#bdefff;font-size:.84em}
+#laDialog .laLicense{width:100%;font-size:.84em;color:#deffff;text-align:left}
+#laDialog .laLicense summary{cursor:pointer;font-weight:800}
+#laDialog .laLicense pre{max-height:40vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin:.6em 0 0;padding:.75em;border-radius:.8em;background:#00285977;font-size:.72em;line-height:1.35}
 #laDialog .laResult{font-size:2.85em;line-height:1;letter-spacing:-.04em;text-shadow:0 .09em 0 var(--night)}
 #laDialog .laFriends{display:grid;grid-template-columns:repeat(3,1fr);gap:.6em;width:100%}
 #laDialog .laPet{display:flex;flex-direction:column;background:#00285977;padding:.6em .16em .76em;border:2px solid #3c99cf;border-radius:1.1em;font-size:.86em;gap:.28em}
