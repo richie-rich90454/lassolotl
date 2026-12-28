@@ -15,6 +15,7 @@ function act(action,el){
   switch(action){
   case 'resume':closeModal();break;
   case 'help':how();break;
+  case 'license':about();break;
   case 'pause':pause();break;
   case 'home':closeModal();home();break;
   case 'retry':closeModal();start(game.mode);break;
