@@ -29,13 +29,13 @@ Open [Lassolotl on GitHub Pages](https://richie-rich90454.github.io/lassolotl/) 
 
 For offline play, download [`dist/Lassolotl.html`](dist/Lassolotl.html) or get it from [GitHub Releases](https://github.com/richie-rich90454/lassolotl/releases). The standalone file includes the game and its artwork. It needs no install, server, or external CDN.
 
-| Action | Control |
-| --- | --- |
-| Draw a loop | Drag with a mouse or finger, then release |
-| Aim with a keyboard | Hold Space and steer with arrow keys or WASD |
-| Cast a circular loop | Tap Space |
-| Pause or resume | P or Escape |
-| Mute or unmute sound effects | M |
+| Action                       | Control                                      |
+| ---------------------------- | -------------------------------------------- |
+| Draw a loop                  | Drag with a mouse or finger, then release    |
+| Aim with a keyboard          | Hold Space and steer with arrow keys or WASD |
+| Cast a circular loop         | Tap Space                                    |
+| Pause or resume              | P or Escape                                  |
+| Mute or unmute sound effects | M                                            |
 
 ## What’s in the game
 
@@ -50,12 +50,12 @@ For offline play, download [`dist/Lassolotl.html`](dist/Lassolotl.html) or get i
 
 Use Node.js 20.19 or newer in the 20.x line, or 22.12 or newer. Install the locked development dependencies with `npm ci`.
 
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Start the Vite development server at `http://localhost:5173/` |
-| `npm test` | Run the game simulation checks |
-| `npm run build` | Build the standalone file at `dist/Lassolotl.html` |
-| `npm run preview` | Preview the production build locally |
+| Command           | Purpose                                                       |
+| ----------------- | ------------------------------------------------------------- |
+| `npm run dev`     | Start the Vite development server at `http://localhost:5173/` |
+| `npm test`        | Run the game simulation checks                                |
+| `npm run build`   | Build the standalone file at `dist/Lassolotl.html`            |
+| `npm run preview` | Preview the production build locally                          |
 
 Vite serves `src/index.html`. `src/entry.js` loads the game scripts in order, and the single-file plugin embeds their code, CSS, and artwork in the production HTML. Vite and Oxfmt are development dependencies; the game has no runtime package dependencies.
 

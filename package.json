@@ -1,27 +1,27 @@
 {
-  "name": "lassolotl",
-  "private": true,
-  "version": "1.0.0",
-  "description": "Offline browser arcade game: draw loops to lasso stars, dodge puffers, and guide an axolotl from one self-contained HTML file.",
-  "author": "richie-rich90454",
-  "license": "AGPL-3.0-only",
-  "type": "module",
-  "engines": {
-    "node": "^20.19.0 || >=22.12.0"
-  },
-  "scripts": {
-    "dev": "vite",
-    "start": "vite --host 127.0.0.1",
-    "build": "vite build",
-    "preview": "vite preview --host 127.0.0.1",
-    "test": "node --test tests/engine.test.mjs",
-    "test:browser": "node tests/browser.cjs",
-    "format": "oxfmt .",
-    "format:check": "oxfmt --check ."
-  },
-  "devDependencies": {
-    "oxfmt": "0.84.0",
-    "vite": "8.4.6",
-    "vite-plugin-singlefile": "2.3.4"
-  }
+    "name": "lassolotl",
+    "private": true,
+    "version": "1.0.0",
+    "description": "Offline browser arcade game: draw loops to lasso stars, dodge puffers, and guide an axolotl from one self-contained HTML file.",
+    "author": "richie-rich90454",
+    "license": "AGPL-3.0-only",
+    "type": "module",
+    "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+    },
+    "scripts": {
+        "dev": "vite",
+        "start": "vite --host 127.0.0.1",
+        "build": "vite build",
+        "preview": "vite preview --host 127.0.0.1",
+        "test": "node --test tests/engine.test.mjs",
+        "test:browser": "node tests/browser.cjs",
+        "format": "oxfmt .",
+        "format:check": "oxfmt --check ."
+    },
+    "devDependencies": {
+        "oxfmt": "0.84.0",
+        "vite": "8.4.6",
+        "vite-plugin-singlefile": "2.3.4"
+    }
 }

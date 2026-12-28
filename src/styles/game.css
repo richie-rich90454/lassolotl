@@ -1,138 +1,635 @@
-#lassolotl{
-  position:relative;width:100%;height:clamp(440px,64vw,810px);isolation:isolate;overflow:hidden;
-  background:radial-gradient(ellipse at 48% 0,#18e1f3,#0379ce 40%,#02235d);color:#fff;
-  font-family:"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;font-weight:900;
-  text-align:center;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;
-  container-type:size; --night:#082356;--rim:#06285c;--gap:clamp(8px,1.6cqmin,19px);--pad:clamp(12px,3.5cqmin,40px);
-  --circle:clamp(42px,7.25cqmin,70px);--edge:clamp(2.5px,.45cqmin,5px);
-  --font:clamp(15px,2.65cqmin,26px);--soft:#cff7ff;
+#lassolotl {
+    position: relative;
+    width: 100%;
+    height: clamp(440px, 64vw, 810px);
+    isolation: isolate;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 48% 0, #18e1f3, #0379ce 40%, #02235d);
+    color: #fff;
+    font-family: "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+    font-weight: 900;
+    text-align: center;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    container-type: size;
+    --night: #082356;
+    --rim: #06285c;
+    --gap: clamp(8px, 1.6cqmin, 19px);
+    --pad: clamp(12px, 3.5cqmin, 40px);
+    --circle: clamp(42px, 7.25cqmin, 70px);
+    --edge: clamp(2.5px, 0.45cqmin, 5px);
+    --font: clamp(15px, 2.65cqmin, 26px);
+    --soft: #cff7ff;
 }
-@media(max-width:580px){#lassolotl{height:clamp(530px,146vw,730px)}}
-#lassolotl.laPage,#lassolotl:fullscreen{height:100vh;height:100dvh;width:100%;border-radius:0}
-#lassolotl *{box-sizing:border-box}
-#lassolotl [hidden]{display:none!important}
-#lagame,#lassolotl .laScreen,#laModal,#laLoading{position:absolute;inset:0;width:100%;height:100%}
-#lagame{touch-action:none;display:block}
-#lassolotl .laScreen{pointer-events:none}
-#lassolotl button{box-sizing:border-box;position:relative;margin:0;min-width:0;padding:0;appearance:none;display:inline-flex;
-  align-items:center;justify-content:center;gap:.42em;pointer-events:auto;cursor:pointer;white-space:nowrap;
-  font:inherit;line-height:1;color:#fff;letter-spacing:-.025em;border:0;touch-action:manipulation;
-  transition:transform .14s cubic-bezier(.18,.98,.3,1.7),filter .14s;isolation:isolate;
-  -webkit-text-stroke:.025em currentColor;text-decoration:none;outline-offset:5px}
-#lassolotl button:focus-visible{outline:3px solid #fff185}
-#lassolotl button:disabled{cursor:default}
-#lassolotl i{display:inline-flex;align-items:center;justify-content:center;width:1.24em;height:1.24em;flex-shrink:0;color:inherit;font-style:normal}
-#lassolotl i svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 .075em 0 #001b5570)}
-#lassolotl .laBlue,#lassolotl .laPlay{
-  --low:#0352a5;--hi:#33e4ff;--mid:#039df0;--dark:#0577db;--light:#91f6ff;--deep:#023578;
-  border:var(--edge) solid var(--rim);border-radius:100px;
-  background:linear-gradient(var(--hi),var(--mid) 48%,var(--dark) 52%,var(--mid) 110%);
-  box-shadow:inset 0 .14em 0 var(--light),inset 0 -.12em .08em var(--low),0 .16em 0 var(--deep),0 .24em 0 var(--rim),0 .38em .45em #00134455;
-  text-shadow:0 .1em 0 var(--deep),0 0 .11em var(--low);
-  font-size:var(--font);height:clamp(45px,7.6cqmin,82px);padding:0 1.1em .08em; 
+@media (max-width: 580px) {
+    #lassolotl {
+        height: clamp(530px, 146vw, 730px);
+    }
 }
-#lassolotl .laPlay{--low:#1d9a31;--hi:#d0ff61;--mid:#80e92b;--dark:#52c914;--light:#f0ffae;--deep:#08753b;
-  height:clamp(65px,12.6cqmin,142px);min-width:7.1em;padding:0 .8em .06em;
-  font-size:clamp(31px,6.65cqmin,80px);letter-spacing:-.045em;gap:.32em;
-  text-shadow:0 .07em 0 #086631,0 .105em 0 #086631,0 0 .06em #086631;
-  box-shadow:inset 0 .1em 0 var(--light),inset 0 -.1em .08em var(--low),0 .10em 0 var(--deep),0 .16em 0 var(--rim),0 .24em .35em #00174488;
-  border-width:calc(var(--edge) * 1.3);-webkit-text-stroke:.055em #116b32;paint-order:stroke fill;
+#lassolotl.laPage,
+#lassolotl:fullscreen {
+    height: 100vh;
+    height: 100dvh;
+    width: 100%;
+    border-radius: 0;
 }
-#lassolotl .laPlay i{width:.83em;height:.83em;filter:drop-shadow(0 .06em 0 #145d2b)}
-#lassolotl .laPlay:before,#lassolotl .laRound:before{content:"";position:absolute;top:13%;left:7%;width:11%;height:10%;border-radius:100%;background:#fff9;transform:rotate(-19deg)}
-#lassolotl .laRound{width:var(--circle);height:var(--circle);font-size:calc(var(--circle)*.44);border-radius:50%;padding:0 0 .05em}
-#lassolotl .laRound:before{width:23%;top:12%;left:14%;transform:rotate(-35deg)}
-@media (hover:hover){#lassolotl button:not(:disabled):hover{filter:brightness(1.1);transform:translateY(-3px) scale(1.035)}}
-#lassolotl button:not(:disabled):active{filter:brightness(.97);transform:translateY(.12em) scale(.96)}
-#laTools,#lassolotl .laBest,#laClock{position:absolute;display:flex;align-items:center;gap:var(--gap);top:var(--pad)}
-#laTools{right:var(--pad)}
-#lassolotl .laBest,#laClock{
-  left:var(--pad);padding:0 .9em 0 .52em;gap:.43em;height:var(--circle);color:var(--soft);
-  font-size:var(--font);border-radius:90px;background:linear-gradient(#002756cf,#003476ce);
-  box-shadow:inset 0 2px 5px #00133988,0 2px 1px #69dcff77;
-  border:2px solid #96faff8c;text-shadow:0 2px 2px #0b285f;
-  font-variant-numeric:tabular-nums;white-space:nowrap;
+#lassolotl * {
+    box-sizing: border-box;
 }
-#lassolotl .laBest i{width:1.6em;height:1.6em}
-#lassolotl .laBest b{color:white;font-size:1.1em;margin-left:.13em}
-#laMenu{position:absolute;display:flex;flex-direction:column;align-items:center;gap:clamp(17px,4.15cqmin,45px);
-  left:var(--mx);top:var(--my);transform:translate(-50%,-50%)}
-#lassolotl .laMini{display:flex;justify-content:center;gap:clamp(10px,1.9cqmin,23px)}
-#lassolotl .laMini .laBlue{font-size:clamp(14px,2.45cqmin,27px);padding:0 .95em .12em;min-width:8.4em}
-#lassolotl #laBuddies{position:absolute;bottom:var(--pad);right:var(--pad);font-size:clamp(14px,2.35cqmin,25px);--hi:#d194ff;--mid:#975bfa;--dark:#743edf;--light:#f4cfff;--low:#5121a2;--deep:#371471}
-#lassolotl .laScore{padding:0 .72em 0 calc(var(--circle)*1.1);color:white;min-width:calc(var(--circle)*2.62);justify-content:center;font-size:calc(var(--font)*1.23)}
-#laHud .laScore b{font-size:.86em;color:#ffea68}
-#laHud .laScore b:empty{display:none}
-#laGauge{position:absolute;left:4%;top:114%;width:92%;height:clamp(8px,1.6cqmin,16px);border-radius:30px;overflow:hidden;background:#082557bb;box-shadow:0 1px 0 #8bfbff99}
-#laGauge div{height:100%;width:0;background:linear-gradient(#fff387,#ffae27);border-radius:inherit}
-#laClock{left:50%;transform:translateX(-50%);color:white;padding:0 .82em;font-size:calc(var(--font)*1.15)}
-#laClock.urgent{color:#ffe589;background:#991a47}
-#laHint{position:absolute;bottom:var(--pad);left:50%;transform:translateX(-50%);width:max-content;max-width:92%;white-space:normal;padding:.52em 1.1em .57em;
-  background:#001847bd;color:white;border-radius:99px;text-shadow:0 2px 1px #06214c;font-size:var(--font);line-height:1.15}
-#laHint:empty{display:none}
-#laModal,#laLoading{background:#000f39a1;display:grid;place-items:center;backdrop-filter:blur(4px);z-index:10}
-#laLoading{font-size:clamp(20px,5cqmin,45px);background:#00387388}
-#laDialog{position:relative;width:min(92%,68cqmin,600px);min-width:min(92%,358px);padding:clamp(16px,3.4cqmin,30px);border-radius:clamp(25px,5cqmin,54px);border:var(--edge) solid #06214f;
-  background:linear-gradient(173deg,#117cbd,#054e9b 48%,#053473);box-shadow:inset 0 4px #6beeff, inset 0 -6px #012760, 0 8px 0 #031d51,0 16px 42px #001e50aa;
-  color:white;display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2.37cqmin,25px);
-  max-height:93%;overflow:auto;scrollbar-width:thin;animation:laIn .25s ease-out;font-size:clamp(14px,2.55cqmin,23px)}
-@keyframes laIn{from{opacity:.6;transform:scale(.88) translateY(12px)}}
-#laDialog h2,#laDialog p,#laDialog h3{margin:0;line-height:1.22;color:white}
-#laDialog h2{font-size:1.84em;font-weight:950;text-shadow:0 .09em 0 var(--night);letter-spacing:-.06em;color:#fff497}
-#laDialog h3{font-size:1.15em}
-#laDialog p{font-size:.96em;font-weight:650;color:#deffff}
-#laDialog .laPlay{font-size:1.45em;height:2.28em;flex-shrink:0;min-width:7.2em;margin-bottom:.25em}
-#laDialog .laRow{display:flex;gap:var(--gap);align-items:center;justify-content:center;width:100%}
-#laDialog .laRow .laBlue{font-size:.94em;padding:0 1.04em}
-#laDialog .laRow p{text-align:left;flex:1}
-#laDialog .laRow canvas{width:3.8em;height:3.35em;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 4px 2px #001d5355)}
-#laDialog .laRow strong{color:#fff19c}
-#laDialog .laKey{font-weight:650;color:#bdefff;font-size:.84em}
-#laDialog .laLicense{width:100%;font-size:.84em;color:#deffff;text-align:left}
-#laDialog .laLicense summary{cursor:pointer;font-weight:800}
-#laDialog .laLicense pre{max-height:40vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin:.6em 0 0;padding:.75em;border-radius:.8em;background:#00285977;font-size:.72em;line-height:1.35}
-#laDialog .laResult{font-size:2.85em;line-height:1;letter-spacing:-.04em;text-shadow:0 .09em 0 var(--night)}
-#laDialog .laFriends{display:grid;grid-template-columns:repeat(3,1fr);gap:.6em;width:100%}
-#laDialog .laPet{display:flex;flex-direction:column;background:#00285977;padding:.6em .16em .76em;border:2px solid #3c99cf;border-radius:1.1em;font-size:.86em;gap:.28em}
-#laDialog .laPet canvas{width:76%;max-height:10cqmin;object-fit:contain}
-#laDialog .laPet:disabled canvas{opacity:.44}
-#laDialog .laPet[aria-pressed=true]{background:#1ba5c4;border-color:#fff07a}
-@container (max-aspect-ratio: 1/1){
-  #lassolotl .laPlay{font-size:clamp(29px,8.4cqmin,56px);height:clamp(64px,17cqmin,115px)}
-  #lassolotl .laMini .laBlue{height:clamp(45px,12cqmin,75px);font-size:clamp(14px,3.6cqmin,23px)}
-  #lassolotl .laMini{gap:10px}
-  #lassolotl #laBuddies{font-size:14px;height:43px}
-  #laMenu{gap:clamp(16px,4.5cqmin,38px)}
-  #laDialog{width:min(92%,470px);font-size:clamp(15px,4.1cqmin,21px)}
-  #laHud .laScore{padding-left:2.25em;min-width:5.6em;font-size:17px}
-  #laHud #laClock{padding:0 .52em;font-size:16px}
-  #laHud #laClock i{display:none}
-  #laHint{bottom:4.5%}
+#lassolotl [hidden] {
+    display: none !important;
 }
-@container (max-width: 450px){#laHud #laClock{left:64%;font-size:14px}#laHud .laScore{padding-right:.55em}#laTools.laPlaying #laAudio{display:none}}
-@container (max-width: 350px){#laHud .laScore{font-size:15px}#laFull{display:none}#lassolotl .laMini .laBlue{padding:0 .66em}}
-@container (max-height: 480px) and (min-aspect-ratio: 1/1){
-  #laMenu{gap:15px}
-  #lassolotl .laPlay{height:clamp(45px,13cqmin,64px);font-size:clamp(23px,6.2cqmin,31px)}
-  #lassolotl .laMini .laBlue{height:40px;min-width:0;padding:0 .67em}
-  #lassolotl #laBuddies{height:40px}
-  #laDialog{width:min(86%,495px);font-size:14px;gap:9px;padding:14px}
-  #laDialog .laRow canvas{height:2.65em}
-  #laDialog h2{font-size:1.55em}
-  #laDialog .laRow .laBlue{height:34px}
-  #laDialog .laFriends{grid-template-columns:repeat(3,1fr)}
-  #laDialog .laPet{flex-direction:row;padding:.4em}
-  #laDialog .laPet canvas{width:42%}
-  #laHint{font-size:14px;padding:.36em .7em}
+#lagame,
+#lassolotl .laScreen,
+#laModal,
+#laLoading {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
 }
-@media(prefers-reduced-motion:reduce){#lassolotl *{transition:none!important;animation:none!important}}
+#lagame {
+    touch-action: none;
+    display: block;
+}
+#lassolotl .laScreen {
+    pointer-events: none;
+}
+#lassolotl button {
+    box-sizing: border-box;
+    position: relative;
+    margin: 0;
+    min-width: 0;
+    padding: 0;
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.42em;
+    pointer-events: auto;
+    cursor: pointer;
+    white-space: nowrap;
+    font: inherit;
+    line-height: 1;
+    color: #fff;
+    letter-spacing: -0.025em;
+    border: 0;
+    touch-action: manipulation;
+    transition:
+        transform 0.14s cubic-bezier(0.18, 0.98, 0.3, 1.7),
+        filter 0.14s;
+    isolation: isolate;
+    -webkit-text-stroke: 0.025em currentColor;
+    text-decoration: none;
+    outline-offset: 5px;
+}
+#lassolotl button:focus-visible {
+    outline: 3px solid #fff185;
+}
+#lassolotl button:disabled {
+    cursor: default;
+}
+#lassolotl i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.24em;
+    height: 1.24em;
+    flex-shrink: 0;
+    color: inherit;
+    font-style: normal;
+}
+#lassolotl i svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 0.075em 0 #001b5570);
+}
+#lassolotl .laBlue,
+#lassolotl .laPlay {
+    --low: #0352a5;
+    --hi: #33e4ff;
+    --mid: #039df0;
+    --dark: #0577db;
+    --light: #91f6ff;
+    --deep: #023578;
+    border: var(--edge) solid var(--rim);
+    border-radius: 100px;
+    background: linear-gradient(var(--hi), var(--mid) 48%, var(--dark) 52%, var(--mid) 110%);
+    box-shadow:
+        inset 0 0.14em 0 var(--light),
+        inset 0 -0.12em 0.08em var(--low),
+        0 0.16em 0 var(--deep),
+        0 0.24em 0 var(--rim),
+        0 0.38em 0.45em #00134455;
+    text-shadow:
+        0 0.1em 0 var(--deep),
+        0 0 0.11em var(--low);
+    font-size: var(--font);
+    height: clamp(45px, 7.6cqmin, 82px);
+    padding: 0 1.1em 0.08em;
+}
+#lassolotl .laPlay {
+    --low: #1d9a31;
+    --hi: #d0ff61;
+    --mid: #80e92b;
+    --dark: #52c914;
+    --light: #f0ffae;
+    --deep: #08753b;
+    height: clamp(65px, 12.6cqmin, 142px);
+    min-width: 7.1em;
+    padding: 0 0.8em 0.06em;
+    font-size: clamp(31px, 6.65cqmin, 80px);
+    letter-spacing: -0.045em;
+    gap: 0.32em;
+    text-shadow:
+        0 0.07em 0 #086631,
+        0 0.105em 0 #086631,
+        0 0 0.06em #086631;
+    box-shadow:
+        inset 0 0.1em 0 var(--light),
+        inset 0 -0.1em 0.08em var(--low),
+        0 0.1em 0 var(--deep),
+        0 0.16em 0 var(--rim),
+        0 0.24em 0.35em #00174488;
+    border-width: calc(var(--edge) * 1.3);
+    -webkit-text-stroke: 0.055em #116b32;
+    paint-order: stroke fill;
+}
+#lassolotl .laPlay i {
+    width: 0.83em;
+    height: 0.83em;
+    filter: drop-shadow(0 0.06em 0 #145d2b);
+}
+#lassolotl .laPlay:before,
+#lassolotl .laRound:before {
+    content: "";
+    position: absolute;
+    top: 13%;
+    left: 7%;
+    width: 11%;
+    height: 10%;
+    border-radius: 100%;
+    background: #fff9;
+    transform: rotate(-19deg);
+}
+#lassolotl .laRound {
+    width: var(--circle);
+    height: var(--circle);
+    font-size: calc(var(--circle) * 0.44);
+    border-radius: 50%;
+    padding: 0 0 0.05em;
+}
+#lassolotl .laRound:before {
+    width: 23%;
+    top: 12%;
+    left: 14%;
+    transform: rotate(-35deg);
+}
+@media (hover: hover) {
+    #lassolotl button:not(:disabled):hover {
+        filter: brightness(1.1);
+        transform: translateY(-3px) scale(1.035);
+    }
+}
+#lassolotl button:not(:disabled):active {
+    filter: brightness(0.97);
+    transform: translateY(0.12em) scale(0.96);
+}
+#laTools,
+#lassolotl .laBest,
+#laClock {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: var(--gap);
+    top: var(--pad);
+}
+#laTools {
+    right: var(--pad);
+}
+#lassolotl .laBest,
+#laClock {
+    left: var(--pad);
+    padding: 0 0.9em 0 0.52em;
+    gap: 0.43em;
+    height: var(--circle);
+    color: var(--soft);
+    font-size: var(--font);
+    border-radius: 90px;
+    background: linear-gradient(#002756cf, #003476ce);
+    box-shadow:
+        inset 0 2px 5px #00133988,
+        0 2px 1px #69dcff77;
+    border: 2px solid #96faff8c;
+    text-shadow: 0 2px 2px #0b285f;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+#lassolotl .laBest i {
+    width: 1.6em;
+    height: 1.6em;
+}
+#lassolotl .laBest b {
+    color: white;
+    font-size: 1.1em;
+    margin-left: 0.13em;
+}
+#laMenu {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(17px, 4.15cqmin, 45px);
+    left: var(--mx);
+    top: var(--my);
+    transform: translate(-50%, -50%);
+}
+#lassolotl .laMini {
+    display: flex;
+    justify-content: center;
+    gap: clamp(10px, 1.9cqmin, 23px);
+}
+#lassolotl .laMini .laBlue {
+    font-size: clamp(14px, 2.45cqmin, 27px);
+    padding: 0 0.95em 0.12em;
+    min-width: 8.4em;
+}
+#lassolotl #laBuddies {
+    position: absolute;
+    bottom: var(--pad);
+    right: var(--pad);
+    font-size: clamp(14px, 2.35cqmin, 25px);
+    --hi: #d194ff;
+    --mid: #975bfa;
+    --dark: #743edf;
+    --light: #f4cfff;
+    --low: #5121a2;
+    --deep: #371471;
+}
+#lassolotl .laScore {
+    padding: 0 0.72em 0 calc(var(--circle) * 1.1);
+    color: white;
+    min-width: calc(var(--circle) * 2.62);
+    justify-content: center;
+    font-size: calc(var(--font) * 1.23);
+}
+#laHud .laScore b {
+    font-size: 0.86em;
+    color: #ffea68;
+}
+#laHud .laScore b:empty {
+    display: none;
+}
+#laGauge {
+    position: absolute;
+    left: 4%;
+    top: 114%;
+    width: 92%;
+    height: clamp(8px, 1.6cqmin, 16px);
+    border-radius: 30px;
+    overflow: hidden;
+    background: #082557bb;
+    box-shadow: 0 1px 0 #8bfbff99;
+}
+#laGauge div {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(#fff387, #ffae27);
+    border-radius: inherit;
+}
+#laClock {
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    padding: 0 0.82em;
+    font-size: calc(var(--font) * 1.15);
+}
+#laClock.urgent {
+    color: #ffe589;
+    background: #991a47;
+}
+#laHint {
+    position: absolute;
+    bottom: var(--pad);
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 92%;
+    white-space: normal;
+    padding: 0.52em 1.1em 0.57em;
+    background: #001847bd;
+    color: white;
+    border-radius: 99px;
+    text-shadow: 0 2px 1px #06214c;
+    font-size: var(--font);
+    line-height: 1.15;
+}
+#laHint:empty {
+    display: none;
+}
+#laModal,
+#laLoading {
+    background: #000f39a1;
+    display: grid;
+    place-items: center;
+    backdrop-filter: blur(4px);
+    z-index: 10;
+}
+#laLoading {
+    font-size: clamp(20px, 5cqmin, 45px);
+    background: #00387388;
+}
+#laDialog {
+    position: relative;
+    width: min(92%, 68cqmin, 600px);
+    min-width: min(92%, 358px);
+    padding: clamp(16px, 3.4cqmin, 30px);
+    border-radius: clamp(25px, 5cqmin, 54px);
+    border: var(--edge) solid #06214f;
+    background: linear-gradient(173deg, #117cbd, #054e9b 48%, #053473);
+    box-shadow:
+        inset 0 4px #6beeff,
+        inset 0 -6px #012760,
+        0 8px 0 #031d51,
+        0 16px 42px #001e50aa;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(10px, 2.37cqmin, 25px);
+    max-height: 93%;
+    overflow: auto;
+    scrollbar-width: thin;
+    animation: laIn 0.25s ease-out;
+    font-size: clamp(14px, 2.55cqmin, 23px);
+}
+@keyframes laIn {
+    from {
+        opacity: 0.6;
+        transform: scale(0.88) translateY(12px);
+    }
+}
+#laDialog h2,
+#laDialog p,
+#laDialog h3 {
+    margin: 0;
+    line-height: 1.22;
+    color: white;
+}
+#laDialog h2 {
+    font-size: 1.84em;
+    font-weight: 950;
+    text-shadow: 0 0.09em 0 var(--night);
+    letter-spacing: -0.06em;
+    color: #fff497;
+}
+#laDialog h3 {
+    font-size: 1.15em;
+}
+#laDialog p {
+    font-size: 0.96em;
+    font-weight: 650;
+    color: #deffff;
+}
+#laDialog .laPlay {
+    font-size: 1.45em;
+    height: 2.28em;
+    flex-shrink: 0;
+    min-width: 7.2em;
+    margin-bottom: 0.25em;
+}
+#laDialog .laRow {
+    display: flex;
+    gap: var(--gap);
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+#laDialog .laRow .laBlue {
+    font-size: 0.94em;
+    padding: 0 1.04em;
+}
+#laDialog .laRow p {
+    text-align: left;
+    flex: 1;
+}
+#laDialog .laRow canvas {
+    width: 3.8em;
+    height: 3.35em;
+    object-fit: contain;
+    flex-shrink: 0;
+    filter: drop-shadow(0 4px 2px #001d5355);
+}
+#laDialog .laRow strong {
+    color: #fff19c;
+}
+#laDialog .laKey {
+    font-weight: 650;
+    color: #bdefff;
+    font-size: 0.84em;
+}
+#laDialog .laLicense {
+    width: 100%;
+    font-size: 0.84em;
+    color: #deffff;
+    text-align: left;
+}
+#laDialog .laLicense summary {
+    cursor: pointer;
+    font-weight: 800;
+}
+#laDialog .laLicense pre {
+    max-height: 40vh;
+    overflow: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin: 0.6em 0 0;
+    padding: 0.75em;
+    border-radius: 0.8em;
+    background: #00285977;
+    font-size: 0.72em;
+    line-height: 1.35;
+}
+#laDialog .laResult {
+    font-size: 2.85em;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    text-shadow: 0 0.09em 0 var(--night);
+}
+#laDialog .laFriends {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6em;
+    width: 100%;
+}
+#laDialog .laPet {
+    display: flex;
+    flex-direction: column;
+    background: #00285977;
+    padding: 0.6em 0.16em 0.76em;
+    border: 2px solid #3c99cf;
+    border-radius: 1.1em;
+    font-size: 0.86em;
+    gap: 0.28em;
+}
+#laDialog .laPet canvas {
+    width: 76%;
+    max-height: 10cqmin;
+    object-fit: contain;
+}
+#laDialog .laPet:disabled canvas {
+    opacity: 0.44;
+}
+#laDialog .laPet[aria-pressed="true"] {
+    background: #1ba5c4;
+    border-color: #fff07a;
+}
+@container (max-aspect-ratio: 1/1) {
+    #lassolotl .laPlay {
+        font-size: clamp(29px, 8.4cqmin, 56px);
+        height: clamp(64px, 17cqmin, 115px);
+    }
+    #lassolotl .laMini .laBlue {
+        height: clamp(45px, 12cqmin, 75px);
+        font-size: clamp(14px, 3.6cqmin, 23px);
+    }
+    #lassolotl .laMini {
+        gap: 10px;
+    }
+    #lassolotl #laBuddies {
+        font-size: 14px;
+        height: 43px;
+    }
+    #laMenu {
+        gap: clamp(16px, 4.5cqmin, 38px);
+    }
+    #laDialog {
+        width: min(92%, 470px);
+        font-size: clamp(15px, 4.1cqmin, 21px);
+    }
+    #laHud .laScore {
+        padding-left: 2.25em;
+        min-width: 5.6em;
+        font-size: 17px;
+    }
+    #laHud #laClock {
+        padding: 0 0.52em;
+        font-size: 16px;
+    }
+    #laHud #laClock i {
+        display: none;
+    }
+    #laHint {
+        bottom: 4.5%;
+    }
+}
+@container (max-width: 450px) {
+    #laHud #laClock {
+        left: 64%;
+        font-size: 14px;
+    }
+    #laHud .laScore {
+        padding-right: 0.55em;
+    }
+    #laTools.laPlaying #laAudio {
+        display: none;
+    }
+}
+@container (max-width: 350px) {
+    #laHud .laScore {
+        font-size: 15px;
+    }
+    #laFull {
+        display: none;
+    }
+    #lassolotl .laMini .laBlue {
+        padding: 0 0.66em;
+    }
+}
+@container (max-height: 480px) and (min-aspect-ratio: 1/1) {
+    #laMenu {
+        gap: 15px;
+    }
+    #lassolotl .laPlay {
+        height: clamp(45px, 13cqmin, 64px);
+        font-size: clamp(23px, 6.2cqmin, 31px);
+    }
+    #lassolotl .laMini .laBlue {
+        height: 40px;
+        min-width: 0;
+        padding: 0 0.67em;
+    }
+    #lassolotl #laBuddies {
+        height: 40px;
+    }
+    #laDialog {
+        width: min(86%, 495px);
+        font-size: 14px;
+        gap: 9px;
+        padding: 14px;
+    }
+    #laDialog .laRow canvas {
+        height: 2.65em;
+    }
+    #laDialog h2 {
+        font-size: 1.55em;
+    }
+    #laDialog .laRow .laBlue {
+        height: 34px;
+    }
+    #laDialog .laFriends {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    #laDialog .laPet {
+        flex-direction: row;
+        padding: 0.4em;
+    }
+    #laDialog .laPet canvas {
+        width: 42%;
+    }
+    #laHint {
+        font-size: 14px;
+        padding: 0.36em 0.7em;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    #lassolotl * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
 @container (max-width:580px) and (min-aspect-ratio: 10/13) and (max-aspect-ratio:1/1) {
-  #laMenu{gap:14px}
-  #lassolotl .laMini .laBlue{height:42px;font-size:14px}
-  #lassolotl .laPlay{font-size:28px;height:60px}
+    #laMenu {
+        gap: 14px;
+    }
+    #lassolotl .laMini .laBlue {
+        height: 42px;
+        font-size: 14px;
+    }
+    #lassolotl .laPlay {
+        font-size: 28px;
+        height: 60px;
+    }
 }
-@container (max-height:400px) and (min-aspect-ratio:1/1){
-  #lassolotl .laMini .laBlue{font-size:13px;height:36px}
-  #lassolotl .laPlay{font-size:23px;height:48px}
+@container (max-height:400px) and (min-aspect-ratio:1/1) {
+    #lassolotl .laMini .laBlue {
+        font-size: 13px;
+        height: 36px;
+    }
+    #lassolotl .laPlay {
+        font-size: 23px;
+        height: 48px;
+    }
 }
-#laDialog > *{flex-shrink:0}#laDialog button.laBlue{max-width:100%}#laDialog .laPet canvas{display:block}
+#laDialog > * {
+    flex-shrink: 0;
+}
+#laDialog button.laBlue {
+    max-width: 100%;
+}
+#laDialog .laPet canvas {
+    display: block;
+}

@@ -31,6 +31,4 @@ jobs:
               env:
                   GH_TOKEN: ${{ github.token }}
               run: >-
-                  gh release create "$GITHUB_REF_NAME" dist/Lassolotl.html
-                  --title "Lassolotl $GITHUB_REF_NAME"
-                  --notes "Draw loops to lasso stars and guide an axolotl through timed, daily, and free swim modes. Download Lassolotl.html for offline play. Licensed under AGPL-3.0-only."
+                  gh release create "$GITHUB_REF_NAME" dist/Lassolotl.html --title "Lassolotl $GITHUB_REF_NAME" --notes "Draw loops to lasso stars and guide an axolotl through timed, daily, and free swim modes. Download Lassolotl.html for offline play. Licensed under AGPL-3.0-only."
