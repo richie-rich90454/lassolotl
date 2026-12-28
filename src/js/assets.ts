@@ -1,17 +1,20 @@
-const root = document.getElementById("lassolotl"),
-    $ = (s) => root.querySelector("#la" + s),
-    canvas = $("game"),
-    ctx = canvas.getContext("2d");
-const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+/** Asset loading, local progress, and small markup helpers for the interface. */
+
+const gameRoot = document.getElementById("lassolotl")!,
+    $ = (idSuffix: string) => gameRoot.querySelector<HTMLElement>("#la" + idSuffix)!,
+    canvas = $("game") as HTMLCanvasElement,
+    ctx = canvas.getContext("2d")!;
+const prefersReducedMotion =
+    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 const src = __lassolotlAssets,
-    art = {},
-    petImages = [];
+    art: Partial<Record<AssetName, HTMLImageElement>> = {},
+    petImages: HTMLCanvasElement[] = [];
 const favicon = document.createElement("link");
 favicon.rel = "icon";
 favicon.type = "image/webp";
 favicon.href = src.star;
 document.head.append(favicon);
-const friends = [
+const friends: Friend[] = [
     ["Pip", 0, 0],
     ["Mango", 45, 52],
     ["Mint", 130, 171],
@@ -19,86 +22,98 @@ const friends = [
     ["Lilac", 520, 293],
     ["Sunny", 900, 78],
 ];
-const fmt = (n) => Math.round(n).toLocaleString("en-US");
-function dateKey() {
+const formatNumber = (value: number) => Math.round(value).toLocaleString("en-US");
+function getLocalDayKey(): number {
     const d = new Date();
     return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
 }
 const defaults = { high: 0, day: 0, daily: 0, stars: 0, skin: 0, muted: false, learned: false };
-let stats = { ...defaults };
+let stats: PlayerStats = { ...defaults };
 try {
-    Object.assign(stats, JSON.parse(localStorage.getItem("lassolotl-1") || "{}"));
+    Object.assign(
+        stats,
+        JSON.parse(localStorage.getItem("lassolotl-1") || "{}") as Partial<PlayerStats>,
+    );
 } catch {}
-for (const k of ["high", "day", "daily", "stars", "skin"])
-    if (!Number.isSafeInteger(stats[k]) || stats[k] < 0) stats[k] = 0;
+const numericStatKeys: (keyof Pick<PlayerStats, "high" | "day" | "daily" | "stars" | "skin">)[] = [
+    "high",
+    "day",
+    "daily",
+    "stars",
+    "skin",
+];
+for (const key of numericStatKeys)
+    if (!Number.isSafeInteger(stats[key]) || stats[key] < 0) stats[key] = 0;
 if (!friends[stats.skin] || stats.stars < friends[stats.skin][1]) stats.skin = 0;
-function save() {
+function save(): void {
     try {
         localStorage.setItem("lassolotl-1", JSON.stringify(stats));
     } catch {}
 }
-function buf(w, h) {
+function createCanvas(width: number, height: number): HTMLCanvasElement {
     let c = document.createElement("canvas");
-    c.width = w;
-    c.height = h;
+    c.width = width;
+    c.height = height;
     return c;
 }
-async function loadArt() {
+async function loadArt(): Promise<void> {
     await Promise.all(
         Object.entries(src).map(
             ([key, a]) =>
-                new Promise((ok, fail) => {
+                new Promise<void>((ok, fail) => {
                     const img = new Image();
                     img.onload = () => {
                         try {
-                            art[key] = img;
+                            art[key as AssetName] = img;
                             ok();
                         } catch (e) {
                             fail(e);
                         }
                     };
-                    img.onerror = fail;
+                    img.onerror = () => fail(new Error(`Could not load ${key}.`));
                     img.src = a;
                 }),
         ),
     );
     for (let j = 0; j < friends.length; j++) {
-        const c = buf(180, 144),
-            g = c.getContext("2d", { willReadFrequently: true });
+        const c = createCanvas(180, 144),
+            g = c.getContext("2d", { willReadFrequently: true })!;
         g.imageSmoothingQuality = "high";
-        g.drawImage(art.pip, 0, 0, c.width, c.height);
+        g.drawImage(art.pip!, 0, 0, c.width, c.height);
         if (j) {
-            const q = (friends[j][2] / 360) * Math.PI * 2,
-                co = Math.cos(q),
-                si = Math.sin(q);
-            const p = g.getImageData(0, 0, c.width, c.height),
-                d = p.data;
-            for (let k = 0; k < d.length; k += 4) {
-                const r = d[k],
-                    v = d[k + 1],
-                    b = d[k + 2],
-                    L = (r + v + b) / 3;
-                if (r + v + b < 139 || d[k + 3] < 4) continue;
-                const a = (1 - co) * L;
-                d[k] = co * r + a + si * (b - v) * 0.57735;
-                d[k + 1] = co * v + a + si * (r - b) * 0.57735;
-                d[k + 2] = co * b + a + si * (v - r) * 0.57735;
+            const hueAngle = (friends[j][2] / 360) * Math.PI * 2,
+                cosine = Math.cos(hueAngle),
+                sine = Math.sin(hueAngle);
+            const imageData = g.getImageData(0, 0, c.width, c.height),
+                pixels = imageData.data;
+
+            // Rotate chroma while leaving dark outlines and transparent pixels untouched.
+            for (let pixel = 0; pixel < pixels.length; pixel += 4) {
+                const red = pixels[pixel],
+                    green = pixels[pixel + 1],
+                    blue = pixels[pixel + 2],
+                    brightness = (red + green + blue) / 3;
+                if (red + green + blue < 139 || pixels[pixel + 3] < 4) continue;
+                const neutralChannel = (1 - cosine) * brightness;
+                pixels[pixel] = cosine * red + neutralChannel + sine * (blue - green) * 0.57735;
+                pixels[pixel + 1] = cosine * green + neutralChannel + sine * (red - blue) * 0.57735;
+                pixels[pixel + 2] = cosine * blue + neutralChannel + sine * (green - red) * 0.57735;
             }
-            g.putImageData(p, 0, 0);
+            g.putImageData(imageData, 0, 0);
         }
         petImages.push(c);
     }
-    const el = stamp("star", 90);
-    el.style.cssText =
+    const scoreBadge = createStamp("star", 90);
+    scoreBadge.style.cssText =
         "position:absolute;left:-4%;top:-7%;height:115%;width:auto;transform:rotate(-12deg)";
-    $("Score").parentElement.prepend(el);
+    $("Score").parentElement!.prepend(scoreBadge);
 }
-function stamp(k, w = 106) {
-    const a = typeof k === "number" ? petImages[k] : art[k],
-        c = buf(w, Math.round((w * a.height) / a.width));
-    const g = c.getContext("2d");
+function createStamp(key: AssetName | number, width = 106): HTMLCanvasElement {
+    const image = typeof key === "number" ? petImages[key] : art[key]!,
+        c = createCanvas(width, Math.round((width * image.height) / image.width));
+    const g = c.getContext("2d")!;
     g.imageSmoothingQuality = "high";
-    g.drawImage(a, 0, 0, c.width, c.height);
+    g.drawImage(image, 0, 0, c.width, c.height);
     return c;
 }
 const symbols = {
@@ -116,15 +131,18 @@ const symbols = {
         '<path d="M12 2a10 10 0 1 0 0 20q3.5-.1 2.3-3c-1-2.4.2-3.2 3.6-3.2C25 15.8 23 2 12 2" fill="#fff2cc"/><circle cx="7" cy="9" r="2.2" fill="#ff536f"/><circle cx="12" cy="6.4" r="2" fill="#ffb000"/><circle cx="17.2" cy="9" r="2" fill="#62d229"/><circle cx="6.3" cy="14.8" r="2.2" fill="#0dc8fc"/>',
     clock: '<circle cx="12" cy="13.5" r="8.4" stroke="currentColor" stroke-width="2.7" fill="none"/><path d="M10 2h4m-2 7v5l3 1.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/>',
 };
-function svg(k) {
+function svg(key: keyof typeof symbols): string {
     return (
-        '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">' + symbols[k] + "</svg>"
+        '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">' + symbols[key] + "</svg>"
     );
 }
-function icon(k) {
-    return "<i>" + svg(k) + "</i>";
+function icon(key: keyof typeof symbols): string {
+    return "<i>" + svg(key) + "</i>";
 }
-root.querySelectorAll("[data-icon]").forEach((e) => (e.innerHTML = svg(e.dataset.icon)));
+gameRoot.querySelectorAll<HTMLElement>("[data-icon]").forEach((element) => {
+    const key = element.dataset.icon as keyof typeof symbols;
+    element.innerHTML = svg(key);
+});
 function muteUI() {
     $("Audio").innerHTML = icon(stats.muted ? "mute" : "sound");
     $("Audio").setAttribute("aria-label", stats.muted ? "Sound on" : "Mute sound");
