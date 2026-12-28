@@ -1,11 +1,13 @@
-function cancelDraw() {
+/** Pointer, keyboard, button, and page lifecycle input. */
+
+function cancelDraw(): void {
     const id = drawId;
     drawId = null;
     trail = [];
     keys.clear();
     if (typeof id === "number" && canvas.hasPointerCapture?.(id)) canvas.releasePointerCapture(id);
 }
-function back() {
+function back(): void {
     if (popup === "help" && state === "dive") {
         closeModal();
         pause();
@@ -15,11 +17,11 @@ function back() {
     } else if (popup) closeModal();
     else if (state === "dive") pause();
 }
-function act(action, el) {
+function act(action: string, el?: HTMLElement | null): void {
     if (state === "loading") return;
     enableAudio();
     if (action !== "sound") bloop(255, 560, 0.093, 0.051);
-    if (["play", "daily", "free"].includes(action)) {
+    if (action === "play" || action === "daily" || action === "free") {
         start(action);
         return;
     }
@@ -42,7 +44,7 @@ function act(action, el) {
             break;
         case "retry":
             closeModal();
-            start(game.mode);
+            start(game!.mode);
             break;
         case "friends":
             buddies();
@@ -53,7 +55,7 @@ function act(action, el) {
         case "expand":
             if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
             else
-                root.requestFullscreen().catch(() => {
+                gameRoot.requestFullscreen().catch(() => {
                     $("Full").hidden = true;
                 });
             break;
@@ -69,31 +71,32 @@ function act(action, el) {
             }
             break;
         case "copy": {
+            const actionElement = el!;
             const score =
                 "Lassolotl " +
-                (game.daily ? "Daily dive " + runDay : "60s") +
+                (game!.daily ? "Daily dive " + runDay : "60s") +
                 " • " +
-                fmt(game.score) +
+                formatNumber(game!.score) +
                 " points • " +
-                game.stars +
+                game!.stars +
                 " stars • " +
-                game.bursts +
+                game!.bursts +
                 " bursts";
             const fallback = () => {
-                if (popup !== "result" || !el.isConnected) return;
+                if (popup !== "result" || !actionElement.isConnected) return;
                 const input = document.createElement("input");
                 input.value = score;
                 input.setAttribute("readonly", "");
                 input.setAttribute("aria-label", "Select and copy your score");
                 input.style.cssText =
                     "width:57%;height:2.3em;border-radius:8px;color:#082562;background:white;font-size:16px;padding:5px";
-                el.replaceWith(input);
+                actionElement.replaceWith(input);
                 input.select();
             };
             try {
                 navigator.clipboard
                     .writeText(score)
-                    .then(() => (el.textContent = "Copied!"), fallback);
+                    .then(() => (actionElement.textContent = "Copied!"), fallback);
             } catch {
                 fallback();
             }
@@ -108,33 +111,33 @@ function act(action, el) {
                     splish(4);
                     buddies();
                     $("Dialog")
-                        .querySelector('[data-do="' + action + '"]')
+                        .querySelector<HTMLElement>('[data-do="' + action + '"]')
                         ?.focus({ preventScroll: true });
                 }
             }
     }
 }
-root.addEventListener("click", (e) => {
-    const el = e.target.closest("button[data-do]");
-    if (el && !el.disabled && (!popup || $("Dialog").contains(el))) act(el.dataset.do, el);
+gameRoot.addEventListener("click", (e: MouseEvent) => {
+    const el = (e.target as Element).closest<HTMLButtonElement>("button[data-do]");
+    if (el && !el.disabled && (!popup || $("Dialog").contains(el))) act(el.dataset.do!, el);
 });
-function point(e) {
+function point(e: Pick<PointerEvent, "clientX" | "clientY">): Point {
     const b = canvas.getBoundingClientRect();
     return {
-        x: clamp(((e.clientX - b.left) * W) / b.width, -8, W + 8),
-        y: clamp(((e.clientY - b.top) * H) / b.height, -8, H + 8),
+        x: clamp(((e.clientX - b.left) * viewWidth) / b.width, -8, viewWidth + 8),
+        y: clamp(((e.clientY - b.top) * viewHeight) / b.height, -8, viewHeight + 8),
     };
 }
-function addPoint(p) {
-    if (!trail.length || dist(trail.at(-1), p) > 3.3) trail.push(p);
-    if (trail.length > 840) trail = trail.filter((p, i) => i % 2 === 0);
+function addPoint(point: Point): void {
+    if (!trail.length || dist(trail.at(-1)!, point) > 3.3) trail.push(point);
+    if (trail.length > 840) trail = trail.filter((_, index) => index % 2 === 0);
 }
-function release() {
-    const pts = trail;
+function release(): void {
+    const drawnPoints = trail;
     cancelDraw();
-    if (state === "dive" && !popup && pts.length) game.cast(pts);
+    if (state === "dive" && !popup && drawnPoints.length) game!.castLoop(drawnPoints);
 }
-canvas.addEventListener("pointerdown", (e) => {
+canvas.addEventListener("pointerdown", (e: PointerEvent) => {
     if (popup || drawId !== null || e.button !== 0 || state === "loading") return;
     e.preventDefault();
     enableAudio();
@@ -147,17 +150,18 @@ canvas.addEventListener("pointerdown", (e) => {
         homeBump = 1;
         return;
     }
-    if (game.ending || game.over) return;
-    drawId = e.pointerId;
-    canvas.setPointerCapture(drawId);
+    if (game!.ending || game!.over) return;
+    const pointerId = e.pointerId;
+    drawId = pointerId;
+    canvas.setPointerCapture(pointerId);
     addPoint(p);
     bloop(210, 372, 0.084, 0.035);
 });
-canvas.addEventListener("pointermove", (e) => {
+canvas.addEventListener("pointermove", (e: PointerEvent) => {
     if (popup) return;
     const p = point(e);
-    mx = clamp((p.x / W) * 2 - 1, -1, 1);
-    my = clamp((p.y / H) * 2 - 1, -1, 1);
+    pointerX = clamp((p.x / viewWidth) * 2 - 1, -1, 1);
+    pointerY = clamp((p.y / viewHeight) * 2 - 1, -1, 1);
     if (drawId !== e.pointerId) return;
     e.preventDefault();
     if (e.getCoalescedEvents) {
@@ -165,24 +169,27 @@ canvas.addEventListener("pointermove", (e) => {
     }
     addPoint(p);
 });
-canvas.addEventListener("pointerup", (e) => {
+canvas.addEventListener("pointerup", (e: PointerEvent) => {
     if (drawId === e.pointerId) {
         addPoint(point(e));
         release();
     }
 });
-for (const type of ["pointercancel", "lostpointercapture"])
-    canvas.addEventListener(type, (e) => {
+for (const type of ["pointercancel", "lostpointercapture"] as const)
+    canvas.addEventListener(type, (e: PointerEvent) => {
         if (drawId === e.pointerId) cancelDraw();
     });
-canvas.addEventListener("contextmenu", (e) => e.preventDefault());
-window.addEventListener("keydown", (e) => {
-    if (e.altKey || e.ctrlKey || e.metaKey || state === "loading" || e.target.tagName === "INPUT")
+canvas.addEventListener("contextmenu", (e: MouseEvent) => e.preventDefault());
+window.addEventListener("keydown", (e: KeyboardEvent) => {
+    const target = e.target as HTMLElement;
+    if (e.altKey || e.ctrlKey || e.metaKey || state === "loading" || target.tagName === "INPUT")
         return;
     if (popup && e.key === "Tab") {
-        let items = Array.from($("Dialog").querySelectorAll("button:not(:disabled),input"));
+        const items = Array.from(
+            $("Dialog").querySelectorAll<HTMLElement>("button:not(:disabled),input"),
+        );
         if (items.length) {
-            const ix = items.indexOf(document.activeElement);
+            const ix = items.indexOf(document.activeElement as HTMLElement);
             items[(ix + items.length + (e.shiftKey ? -1 : 1)) % items.length].focus();
             e.preventDefault();
         }
@@ -193,59 +200,63 @@ window.addEventListener("keydown", (e) => {
         return;
     }
     if (e.code === "KeyM") {
-        if (!e.repeat) act("sound", $("Dialog").querySelector('[data-do="sound"]'));
+        if (!e.repeat) act("sound", $("Dialog").querySelector<HTMLElement>('[data-do="sound"]'));
         return;
     }
     if (popup) return;
-    if (state === "home" && e.code === "Enter" && !e.repeat && !e.target.closest("button")) {
+    if (state === "home" && e.code === "Enter" && !e.repeat && !target.closest("button")) {
         act("play");
         return;
     }
-    if (state !== "dive" || game.over || game.ending || typeof drawId === "number") return;
-    if (e.code === "Space" && e.target.closest("button")) return;
-    if (
-        ![
-            "ArrowUp",
-            "ArrowDown",
-            "ArrowLeft",
-            "ArrowRight",
-            "KeyA",
-            "KeyW",
-            "KeyS",
-            "KeyD",
-            "Space",
-        ].includes(e.code)
-    )
-        return;
+    if (state !== "dive" || game!.over || game!.ending || typeof drawId === "number") return;
+    if (e.code === "Space" && target.closest("button")) return;
+    const supportedCodes: string[] = [
+        "ArrowUp",
+        "ArrowDown",
+        "ArrowLeft",
+        "ArrowRight",
+        "KeyA",
+        "KeyW",
+        "KeyS",
+        "KeyD",
+        "Space",
+    ];
+    if (!supportedCodes.includes(e.code)) return;
     e.preventDefault();
     enableAudio();
-    if (!keyboard) keyboard = { x: W / 2, y: H * 0.49 };
+    if (!keyboard) keyboard = { x: viewWidth / 2, y: viewHeight * 0.49 };
     keys.add(e.code);
     if (e.code === "Space" && !e.repeat) {
         drawId = "key";
         addPoint({ ...keyboard });
     }
 });
-window.addEventListener("keyup", (e) => {
+window.addEventListener("keyup", (e: KeyboardEvent) => {
     keys.delete(e.code);
     if (e.code === "Space" && drawId === "key") {
-        if (trail.length === 1) trail = loopCircle(keyboard, game.unit * 127);
+        if (trail.length === 1) trail = loopCircle(keyboard!, game!.unit * 127);
         release();
     }
 });
-function keyboardTick(dt) {
+function keyboardTick(frameDelta: number): void {
     if (!keyboard) return;
-    const down = (k) =>
-        keys.has("Arrow" + k) || keys.has("Key" + { Up: "W", Down: "S", Left: "A", Right: "D" }[k]);
+    const letterByDirection: Record<"Up" | "Down" | "Left" | "Right", string> = {
+        Up: "W",
+        Down: "S",
+        Left: "A",
+        Right: "D",
+    };
+    const down = (direction: keyof typeof letterByDirection): boolean =>
+        keys.has("Arrow" + direction) || keys.has("Key" + letterByDirection[direction]);
     let x = Number(down("Right")) - Number(down("Left")),
         y = Number(down("Down")) - Number(down("Up"));
-    const v = (dt * 455) / (Math.hypot(x, y) || 1);
-    keyboard.x = clamp(keyboard.x + x * v, 0, W);
-    keyboard.y = clamp(keyboard.y + y * v, 0, H);
+    const v = (frameDelta * 455) / (Math.hypot(x, y) || 1);
+    keyboard.x = clamp(keyboard.x + x * v, 0, viewWidth);
+    keyboard.y = clamp(keyboard.y + y * v, 0, viewHeight);
     if (drawId === "key") addPoint({ ...keyboard });
 }
-function leave() {
-    if (!popup && state === "dive" && game.running) pause();
+function leave(): void {
+    if (!popup && state === "dive" && game!.running) pause();
     else cancelDraw();
 }
 window.addEventListener("blur", leave);
@@ -255,4 +266,4 @@ document.addEventListener("visibilitychange", () => {
     last = 0;
 });
 window.addEventListener("resize", resize);
-if (window.ResizeObserver) new ResizeObserver(resize).observe(root);
+if (window.ResizeObserver) new ResizeObserver(resize).observe(gameRoot);
