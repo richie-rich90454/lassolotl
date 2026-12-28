@@ -1,0 +1,28 @@
+name: Feature idea
+description: Suggest a change that could improve the game
+title: "[Idea]: "
+body:
+    - type: markdown
+      attributes:
+          value: Describe the player problem before proposing a solution.
+    - type: textarea
+      id: problem
+      attributes:
+          label: What would you like to do?
+          description: Explain the situation or friction you encountered.
+      validations:
+          required: true
+    - type: textarea
+      id: idea
+      attributes:
+          label: What change do you suggest?
+          description: Describe how the game could address that problem.
+      validations:
+          required: true
+    - type: textarea
+      id: alternatives
+      attributes:
+          label: Other ideas you considered
+          render: text
+      validations:
+          required: false
