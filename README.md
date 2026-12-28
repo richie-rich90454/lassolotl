@@ -50,14 +50,16 @@ For offline play, download [`dist/Lassolotl.html`](dist/Lassolotl.html) or get i
 
 Use Node.js 20.19 or newer in the 20.x line, or 22.12 or newer. Install the locked development dependencies with `npm ci`.
 
-| Command           | Purpose                                                       |
-| ----------------- | ------------------------------------------------------------- |
-| `npm run dev`     | Start the Vite development server at `http://localhost:5173/` |
-| `npm test`        | Run the game simulation checks                                |
-| `npm run build`   | Build the standalone file at `dist/Lassolotl.html`            |
-| `npm run preview` | Preview the production build locally                          |
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the Vite development server at `http://localhost:5173/` |
+| `npm test` | Typecheck the project and run the game simulation checks |
+| `npm run typecheck` | Check the TypeScript source |
+| `npm run build` | Build the standalone file at `dist/Lassolotl.html` |
+| `npm run preview` | Preview the production build locally |
+| `npm run test:browser` | Run optional mouse, touch, menu, and offline checks (requires Playwright and Chromium) |
 
-Vite serves `src/index.html`. `src/entry.js` loads the game scripts in order, and the single-file plugin embeds their code, CSS, and artwork in the production HTML. Vite and Oxfmt are development dependencies; the game has no runtime package dependencies.
+Vite serves `src/index.html`. `src/entry.ts` loads the typed game scripts in order, and the build strips their type syntax before the single-file plugin embeds their code, CSS, and artwork in the production HTML. Vite, Oxfmt, TypeScript, and tsx are development dependencies; the game has no runtime package dependencies.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution workflow. Use [GitHub Issues](https://github.com/richie-rich90454/lassolotl/issues) for bugs and ideas, and [Discussions](https://github.com/richie-rich90454/lassolotl/discussions) for questions and gameplay feedback.
 
