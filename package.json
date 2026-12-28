@@ -14,13 +14,17 @@
         "start": "vite --host 127.0.0.1",
         "build": "vite build",
         "preview": "vite preview --host 127.0.0.1",
-        "test": "node --test tests/engine.test.mjs",
-        "test:browser": "node tests/browser.cjs",
+        "test": "npm run typecheck && tsx --test tests/engine.test.ts tests/runtime.test.ts",
+        "test:browser": "tsx tests/browser.test.ts",
+        "typecheck": "tsc --noEmit",
         "format": "oxfmt .",
         "format:check": "oxfmt --check ."
     },
     "devDependencies": {
+        "@types/node": "^20.19.43",
         "oxfmt": "0.84.0",
+        "tsx": "^4.23.16",
+        "typescript": "^7.1.2",
         "vite": "8.4.6",
         "vite-plugin-singlefile": "2.3.4"
     }
